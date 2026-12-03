@@ -1,5 +1,6 @@
 package net.witcher_rpg.compat.emi;
 
+import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
@@ -17,6 +18,7 @@ import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestones;
 import net.witcher_rpg.recipe.GemCutCraftingRecipe;
 import net.witcher_rpg.recipe.GemCutUpgradeRecipe;
 
+@EmiEntrypoint
 public class WitcherEmiPlugin implements EmiPlugin {
     public static final Identifier CATEGORY_ID = Identifier.of(WitcherClassMod.MOD_ID, "glyph_and_runestone_infusion");
     public static EmiStack ICON;
