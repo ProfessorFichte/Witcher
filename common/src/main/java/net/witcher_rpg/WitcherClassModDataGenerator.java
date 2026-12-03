@@ -29,6 +29,7 @@ import net.spell_engine.rpg_series.datagen.RPGSeriesDataGen;
 import net.spell_engine.rpg_series.tags.RPGSeriesItemTags;
 import net.witcher_rpg.blocks.WitcherBlocks;
 import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestoneCutTagGenerator;
+import net.witcher_rpg.compat.jewelry.WitcherGemCuts;
 import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestoneCuts;
 import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestones;
 import net.witcher_rpg.compat.jewelry.WitcherSocketTypes;
@@ -346,7 +347,7 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 					.forEach(entry -> translationBuilder.add(entry.tooltipKey(),
 							"Infuse the empty " + (entry.isGlyph() ? "glyph" : "runestone") + " with certain materials."));
 			translationBuilder.add("emi.category.witcher_rpg.glyph_and_runestone_infusion", "Glyph & Runestone Infusion");
-			WitcherGlyphRunestoneCuts.CUTS.forEach(cut ->
+			WitcherGemCuts.CUTS.forEach(cut ->
 					translationBuilder.add(GemCut.translationKey(cut.id()), cut.translatedName())
 			);
 			translationBuilder.add("socket.witcher_rpg.glyph_socket", "Glyph Socket");

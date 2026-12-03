@@ -10,7 +10,7 @@ import net.minecraft.item.Item;
 import net.jewelry.api.datagen.GemCutGenerator;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
-import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestoneCuts;
+import net.witcher_rpg.compat.jewelry.WitcherGemCuts;
 import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestones;
 import net.witcher_rpg.item.WitcherArmorDiagrams;
 import net.witcher_rpg.item.WitcherTrinkets;
@@ -73,7 +73,7 @@ public class WitcherModelProvider extends FabricModelProvider {
             json.add("textures", textures);
             itemModelGenerator.writer.accept(modelId, () -> json);
         });
-        WitcherGlyphRunestoneCuts.CUTS.forEach(cut ->
+        WitcherGemCuts.CUTS.forEach(cut ->
                 GemCutGenerator.generateItemModel(itemModelGenerator, cut.entry())
         );
         Armors.entries.forEach(entry -> {

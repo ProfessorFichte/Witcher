@@ -17,7 +17,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 import net.witcher_rpg.WitcherClassMod;
 import net.witcher_rpg.compat.jewelry.JewelrySocketFeature;
-import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestoneCuts;
+import net.witcher_rpg.compat.jewelry.WitcherGemCuts;
 import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestones;
 
 import java.util.HashMap;
@@ -55,7 +55,7 @@ public class GemCutUpgradeRecipe extends SpecialCraftingRecipe {
 
     private static Map<Identifier, Item> buildCutItemMap() {
         var result = new HashMap<Identifier, Item>();
-        for (var cut : WitcherGlyphRunestoneCuts.CUTS) {
+        for (var cut : WitcherGemCuts.CUTS) {
             var id = cut.id();
             var path = id.getPath();
             Item item;
@@ -73,7 +73,7 @@ public class GemCutUpgradeRecipe extends SpecialCraftingRecipe {
 
     private static Map<Identifier, Identifier> buildTierMap() {
         var byBase = new LinkedHashMap<String, Identifier[]>();
-        for (var cut : WitcherGlyphRunestoneCuts.CUTS) {
+        for (var cut : WitcherGemCuts.CUTS) {
             var id = cut.id();
             var path = id.getPath();
             String base;
@@ -98,7 +98,7 @@ public class GemCutUpgradeRecipe extends SpecialCraftingRecipe {
         }
 
         var knownIds = new HashSet<Identifier>();
-        for (var cut : WitcherGlyphRunestoneCuts.CUTS) knownIds.add(cut.id());
+        for (var cut : WitcherGemCuts.CUTS) knownIds.add(cut.id());
         for (var entry : result.entrySet()) {
             var expected = deriveByStringSurgery(entry.getKey(), knownIds);
             if (expected == null || !expected.equals(entry.getValue())) {

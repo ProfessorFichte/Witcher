@@ -16,7 +16,7 @@ public class WitcherGlyphRunestoneCutTagGenerator extends GemCutTagGenerator {
         var glyphCuts = getOrCreateTagBuilder(WitcherGlyphRunestoneCutTags.GLYPH_CUTS);
         var runestoneCuts = getOrCreateTagBuilder(WitcherGlyphRunestoneCutTags.RUNESTONE_CUTS);
 
-        for (var cut : WitcherGlyphRunestoneCuts.CUTS) {
+        for (var cut : WitcherGemCuts.CUTS) {
             if (cut.glyph()) {
                 glyphCuts.addOptional(cut.id());
             } else {

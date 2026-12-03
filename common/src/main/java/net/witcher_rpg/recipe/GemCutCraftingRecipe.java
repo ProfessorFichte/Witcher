@@ -87,7 +87,7 @@ public class GemCutCraftingRecipe extends SpecialCraftingRecipe {
 
             var item = stack.getItem();
             if (isKnownBaseItem(item)) {
-                if (baseItem != null) return null;
+                if (baseItem != null || stack.contains(GemComponents.CUT)) return null;
                 baseItem = item;
             } else {
                 if (catalystItem != null) return null;

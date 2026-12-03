@@ -1,46 +1,38 @@
 package net.witcher_rpg.compat.jewelry;
 
 import net.jewelry.gems.GemComponents;
+import net.jewelry.gems.GemCut;
 import net.jewelry.gems.SocketsComponent;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.Identifier;
+import net.minecraft.registry.entry.RegistryEntry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class JewelrySmithingSupport {
-    public static int socketCount(ItemStack stack) {
-        SocketsComponent sockets = stack.get(GemComponents.SOCKETS);
-        return sockets != null ? sockets.count() : 0;
-    }
+    // Slot type and count always come from the result item's defaults.
+    // Gems from the base item are kept and moved into those slots.
+    public static boolean transferSockets(ItemStack base, ItemStack result) {
+        SocketsComponent defaults = result.getItem().getComponents().get(GemComponents.SOCKETS);
+        if (defaults == null || defaults.count() == 0) return false;
 
-    public static boolean preserveGlyphSockets(ItemStack base, ItemStack result, int correctSlotCount) {
-        return preserve(base, result, correctSlotCount, JewelrySockets.GLYPH_SOCKET_TYPE);
-    }
-
-    public static boolean preserveRunestoneSockets(ItemStack base, ItemStack result, int correctSlotCount) {
-        return preserve(base, result, correctSlotCount, JewelrySockets.RUNESTONE_SOCKET_TYPE);
-    }
-
-    private static boolean preserve(ItemStack base, ItemStack result, int correctSlotCount, Identifier socketType) {
+        List<RegistryEntry<GemCut>> gems = new ArrayList<>();
         SocketsComponent baseSockets = base.get(GemComponents.SOCKETS);
-        if (baseSockets == null || correctSlotCount <= 0) return false;
-
-        List<SocketsComponent.Socket> filled = new ArrayList<>();
-        for (var socket : baseSockets.sockets()) {
-            if (socket.gem().isPresent()) filled.add(socket);
+        if (baseSockets != null) {
+            for (var socket : baseSockets.sockets()) {
+                socket.gem().ifPresent(gems::add);
+            }
         }
 
-        SocketsComponent resultSockets = result.get(GemComponents.SOCKETS);
-        boolean alreadyCorrect = resultSockets != null && resultSockets.count() == correctSlotCount && filled.isEmpty();
-        if (alreadyCorrect) return false;
-
-        List<SocketsComponent.Socket> merged = new ArrayList<>();
-        for (int i = 0; i < correctSlotCount; i++) {
-            merged.add(i < filled.size() ? filled.get(i) : SocketsComponent.Socket.ofType(socketType));
+        List<SocketsComponent.Socket> merged = new ArrayList<>(defaults.sockets());
+        for (int i = 0; i < merged.size() && i < gems.size(); i++) {
+            merged.set(i, merged.get(i).with(gems.get(i)));
         }
 
-        result.set(GemComponents.SOCKETS, new SocketsComponent(merged));
+        SocketsComponent target = new SocketsComponent(merged);
+        if (Objects.equals(result.get(GemComponents.SOCKETS), target)) return false;
+        result.set(GemComponents.SOCKETS, target);
         return true;
     }
 }
