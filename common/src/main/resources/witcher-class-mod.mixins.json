@@ -8,7 +8,6 @@
     "LivingEntityMixin",
     "PersistentProjectileEntityMixin",
     "SmithingRecipeMixin",
-    "SmithingScreenHandlerMixin",
     "SpellExecutionMixin"
   ],
   "client": [

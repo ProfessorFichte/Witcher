@@ -14,44 +14,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(SmithingTransformRecipe.class)
 public abstract class SmithingRecipeMixin {
 
-    @Inject(method = "craft", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "craft", at = @At("RETURN"))
     private void preserveWitcherComponents(SmithingRecipeInput input, RegistryWrapper.WrapperLookup lookup, CallbackInfoReturnable<ItemStack> cir) {
         if (!JewelrySocketFeature.isJewelryPresent()) return;
         ItemStack result = cir.getReturnValue();
-        if (result.isEmpty()) return;
+        if (result.isEmpty() || input.base().isEmpty()) return;
 
-        ItemStack baseItem = input.base();
-        if (baseItem.isEmpty()) return;
-
-        boolean modified = JewelrySmithingSupport.preserveGlyphSockets(baseItem, result, getCorrectGlyphSlots(result));
-        modified |= JewelrySmithingSupport.preserveRunestoneSockets(baseItem, result, getCorrectRunestoneSlots(result));
-
-        if (modified) {
-            cir.setReturnValue(result);
-        }
-    }
-
-    private int getCorrectGlyphSlots(ItemStack item) {
-        String itemId = net.minecraft.registry.Registries.ITEM.getId(item.getItem()).toString();
-
-        if (itemId.contains("grandmaster")) return 3;
-        if (itemId.contains("mastercrafted") || itemId.contains("superior")) return 2;
-        if (itemId.contains("enhanced") || itemId.contains("basic")) return 1;
-
-        if (itemId.contains("netherite") || itemId.contains("diamond")) return 2;
-
-        return 1;
-    }
-
-    private int getCorrectRunestoneSlots(ItemStack item) {
-        String itemId = net.minecraft.registry.Registries.ITEM.getId(item.getItem()).toString();
-
-        if (itemId.contains("relic")) return 3;
-        if (itemId.contains("netherite") || itemId.contains("dark_steel") || itemId.contains("steel_sword")) return 2;
-        if (itemId.contains("sword")) return 1;
-
-        if (itemId.contains("netherite") || itemId.contains("diamond")) return 2;
-
-        return 1;
+        JewelrySmithingSupport.transferSockets(input.base(), result);
     }
 }
