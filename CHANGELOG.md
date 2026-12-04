@@ -3,6 +3,15 @@
 All notable changes to Witcher are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.2+1.21.1]
+
+### Fixed
+
+- Crafting a Greater Runestone or Glyph no longer crashes the game on NeoForge
+- Runestones and Glyphs that already have a cut can't be used again for a new cut
+- Smithing upgrades now keep the right sockets: swords only get Runestone slots, armor only gets Glyph slots, and socketed gems are kept
+- EMI now shows the Glyph and Runestone recipes on NeoForge too
+
 ## [3.2.1+1.21.1]
 
 ### Added
