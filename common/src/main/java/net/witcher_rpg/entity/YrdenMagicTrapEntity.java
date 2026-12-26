@@ -3,7 +3,6 @@ package net.witcher_rpg.entity;
 import com.mrpg_lib.util.AllyHelper;
 import me.shedaniel.cloth.clothconfig.shadowed.blue.endless.jankson.annotation.Nullable;
 import net.minecraft.entity.*;
-import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
@@ -25,7 +24,6 @@ import net.spell_engine.internals.impact.SpellImpacts;
 import net.spell_engine.fx.ParticleHelper;
 import net.spell_power.api.SpellPower;
 import net.witcher_rpg.custom.WitcherSpellSchools;
-import net.witcher_rpg.entity.attribute.WitcherAttributes;
 
 import java.util.List;
 
@@ -145,7 +143,9 @@ public class YrdenMagicTrapEntity extends Entity implements SpellEntity.Spawned 
 
     @Override
     protected void writeCustomDataToNbt(NbtCompound nbt) {
-        nbt.putString(NBTKey.SPELL_ID.key, this.spellId.toString());
+        if (this.spellId != null) {
+            nbt.putString(NBTKey.SPELL_ID.key, this.spellId.toString());
+        }
         nbt.putInt(NBTKey.OWNER_ID.key, this.ownerId);
         nbt.putInt(NBTKey.TIME_TO_LIVE.key, this.timeToLive);
     }
@@ -161,14 +161,6 @@ public class YrdenMagicTrapEntity extends Entity implements SpellEntity.Spawned 
 
     @Override
     public void tick() {
-        float yrden_intensity = 0;
-        var owner = this.cachedOwner;
-        if(owner == null){
-            yrden_intensity = 1;
-        }
-        else{
-            yrden_intensity = (float) owner.getAttributeValue((RegistryEntry<EntityAttribute>) WitcherAttributes.YRDEN_INTENSITY);
-        }
         super.tick();
         var spellEntry = getSpellEntry();
         if (spellEntry == null) {
@@ -181,7 +173,8 @@ public class YrdenMagicTrapEntity extends Entity implements SpellEntity.Spawned 
             if (this.age > this.timeToLive) {
                 this.kill();
             }
-            if (this.age % checkInterval == 0) {
+            var owner = this.getOwner();
+            if (owner != null && this.age % checkInterval == 0) {
                 var entities = getWorld().getOtherEntities(this, this.getBoundingBox().expand(3.5F));
                 for (var entity : entities) {
                     if(entity instanceof PersistentProjectileEntity projectile){
@@ -197,7 +190,8 @@ public class YrdenMagicTrapEntity extends Entity implements SpellEntity.Spawned 
                     if (entity instanceof LivingEntity livingEntity) {
                         if (!isProtected(livingEntity)) {
                             if(this.age % checkDamageInterval == 0){
-                                RegistryEntry<Spell> yrdenGlyphSpellImpact = SpellRegistry.from(owner.getWorld()).getEntry(Identifier.of(MOD_ID, "helpers/yrden_glyph_impact")).get();
+                                RegistryEntry<Spell> yrdenGlyphSpellImpact = SpellRegistry.from(owner.getWorld()).getEntry(Identifier.of(MOD_ID, "helpers/yrden_glyph_impact")).orElse(null);
+                                if (yrdenGlyphSpellImpact == null) continue;
                                 SpellImpacts.performImpacts(owner.getWorld(), owner, livingEntity, livingEntity, yrdenGlyphSpellImpact,
                                         yrdenGlyphSpellImpact.value().impacts, new SpellExecution.ImpactContext().power(SpellPower.getSpellPower(WitcherSpellSchools.YRDEN, owner)).position(livingEntity.getPos()));
                                 livingEntity.playSound(yrdenSound,1F,1F);

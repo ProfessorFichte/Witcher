@@ -92,7 +92,7 @@ public class WitcherTrinkets {
                 }
 
                 if (name.contains("medallion")) settings = settings.rarity(Rarity.EPIC);
-                if (name.contains("pure_silver") && name.contains("rose_of_remembrance") && name.contains("crystal_skull"))
+                if (name.contains("pure_silver") || name.contains("rose_of_remembrance") || name.contains("crystal_skull"))
                     settings = settings.rarity(Rarity.RARE);
                 if (name.contains("sunstone")) settings = settings.rarity(Rarity.EPIC);
 

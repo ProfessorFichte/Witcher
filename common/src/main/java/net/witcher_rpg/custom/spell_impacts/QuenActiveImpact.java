@@ -28,7 +28,10 @@ public class QuenActiveImpact implements SpellHandlers.CustomImpact {
     ) {
         if (!caster.getWorld().isClient) {
             if(!caster.hasStatusEffect(WitcherStatusEffects.QUEN_ACTIVE.entry)){
-                RegistryEntry<Spell> helper_spell = SpellRegistry.from(caster.getWorld()).getEntry(Identifier.of(MOD_ID, "quen_active_helper")).get();
+                RegistryEntry<Spell> helper_spell = SpellRegistry.from(caster.getWorld()).getEntry(Identifier.of(MOD_ID, "quen_active_helper")).orElse(null);
+                if (helper_spell == null) {
+                    return new SpellHandlers.ImpactResult(false, false);
+                }
                 SpellImpacts.performImpacts(caster.getWorld(), caster, target, target, helper_spell,
                         helper_spell.value().impacts, new SpellExecution.ImpactContext().power(SpellPower.getSpellPower(WitcherSpellSchools.QUEN, caster)).position(target.getPos()));
             }

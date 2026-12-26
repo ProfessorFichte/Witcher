@@ -3,6 +3,16 @@
 All notable changes to Witcher are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.3+1.21.1]
+
+### Fixed
+
+- Yrden's magic trap no longer crashes the game when a mob walks into it at the wrong moment or its caster is gone
+- Quen Discharge and Exploding Quen Shield no longer reference an empty sound
+- Village weaponsmith chests give 1-3 Silver or Steel Ingots again instead of always one
+- Pure Silver, Rose of Remembrance and Crystal Skull have their rare name color
+- Aeternium Witcher Swords can be repaired with Aeternium Ingots when only BetterEnd is installed
+
 ## [3.2.2+1.21.1]
 
 ### Fixed

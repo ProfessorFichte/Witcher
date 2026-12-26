@@ -22,7 +22,6 @@ import net.spell_power.api.SpellSchools;
 import net.witcher_rpg.custom.WitcherSpellSchools;
 import net.witcher_rpg.effect.WitcherStatusEffects;
 import net.witcher_rpg.entity.attribute.WitcherAttributes;
-import net.witcher_rpg.sounds.Sounds;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -527,7 +526,7 @@ public class WitcherModifiers {
                 ParticleGroupBuilder.electricArc(SpellEngineParticles.lightning_arc_A)
                         .batch(b -> b.shape(ParticleGroup.Shape.SPHERE)
                                 .count(15).speed(0.15F, 0.2F)));
-        damage.sound = new Sound("");
+        damage.sound = null;
         spell.impacts = List.of(damage);
 
         SpellBuilder.Cost.cooldown(spell, 1);
@@ -557,7 +556,7 @@ public class WitcherModifiers {
                 ParticleGroupBuilder.electricArc(SpellEngineParticles.lightning_arc_A)
                         .batch(b -> b.shape(ParticleGroup.Shape.SPHERE)
                                 .count(15).speed(0.15F, 0.2F)));
-        damage.sound = new Sound("");
+        damage.sound = null;
         spell.impacts = List.of(damage);
 
         SpellBuilder.Cost.cooldown(spell, 1);

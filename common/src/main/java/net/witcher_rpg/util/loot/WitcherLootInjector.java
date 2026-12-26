@@ -59,8 +59,8 @@ public class WitcherLootInjector {
                     lootEntry.apply(SetComponentsLootFunction.builder(GemComponents.CUT, cutEntry));
                 }
             }
+            lootEntry.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(minAmount, maxAmount)));
             lootPoolBuilder.with(lootEntry);
-            lootPoolBuilder.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(minAmount, maxAmount)));
         }
         poolAdder.accept(lootPoolBuilder.build());
     }

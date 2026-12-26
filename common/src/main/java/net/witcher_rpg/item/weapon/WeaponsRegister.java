@@ -212,7 +212,7 @@ public class WeaponsRegister {
 
         }
         if(Platform.util().isModLoaded(BETTER_END)|| WitcherClassMod.tweaksConfig.value.ignore_items_required_mods){
-            var repair = ingredient("betterend:aeternium_ingot", Platform.util().isModLoaded(BETTER_NETHER), Items.NETHERITE_INGOT);
+            var repair = ingredient("betterend:aeternium_ingot", Platform.util().isModLoaded(BETTER_END), Items.NETHERITE_INGOT);
             witcherswords( "aeternium_witcher_sword",
                     Weapon.CustomMaterial.matching(ToolMaterials.NETHERITE, repair),7.0F)
                     .translatedName("Aeternium Witcher Sword")
