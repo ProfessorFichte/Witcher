@@ -8,7 +8,8 @@
     "LivingEntityMixin",
     "PersistentProjectileEntityMixin",
     "SmithingRecipeMixin",
-    "SpellExecutionMixin"
+    "SpellExecutionMixin",
+    "SpellModifiersMixin"
   ],
   "client": [
     "MinecraftClientMixin"
