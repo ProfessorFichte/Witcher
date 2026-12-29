@@ -3,6 +3,12 @@
 All notable changes to Witcher are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.4+1.21.1]
+
+### Fixed
+
+- Modifiers for the active Quen shield now change the shield itself (duration, strength)
+
 ## [3.2.3+1.21.1]
 
 ### Fixed
