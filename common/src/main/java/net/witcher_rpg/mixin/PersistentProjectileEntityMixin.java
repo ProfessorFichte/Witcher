@@ -43,7 +43,6 @@ public class PersistentProjectileEntityMixin {
         if (!(arrowEntity instanceof PersistentProjectileEntity arrow)) return;
         if (!(arrow.getOwner() instanceof LivingEntity shooter)) return;
 
-        // Only deflect if the player has the arrow_deflection passive spell unlocked
         var arrowDeflectionEntry = SpellRegistry.from(playerEntity.getWorld())
                 .getEntry(WitcherModifiers.arrow_deflection.id()).orElse(null);
         var playerSpells = SpellContainerSource.getSpellsOf(playerEntity);
@@ -52,7 +51,7 @@ public class PersistentProjectileEntityMixin {
         if (!hasArrowDeflection) return; // No deflection — fall through to witcher$reflexesBlock for normal damage blocking
         if (!witcher$isFrontalArrow(playerEntity, arrow)) return; // Arrow arriving from behind — fall through to witcher$reflexesBlock
 
-        ci.cancel(); // Cancel onEntityHit entirely — arrow is deflected, no damage applied
+        ci.cancel();
 
         Vec3d toShooter = shooter.getPos()
                 .add(0, shooter.getStandingEyeHeight() / 2.0, 0)

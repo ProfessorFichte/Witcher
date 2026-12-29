@@ -10,9 +10,6 @@ import net.witcher_rpg.item.weapon.WeaponsRegister;
 
 import static net.witcher_rpg.WitcherClassMod.MOD_ID;
 
-/**
- * Generates all smithing recipes for the Witcher mod using the SmithingRecipeGenerator from More RPG Library
- */
 public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
 
     public WitcherSmithingRecipeGenerator(FabricDataOutput output) {
@@ -27,7 +24,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
     }
 
     private void generateArmorUpgrades() {
-        // Get diagram items
         var enhancedDiagram = WitcherArmorDiagrams.ENTRIES.stream()
                 .filter(e -> e.id().getPath().equals("enhanced_diagram"))
                 .findFirst().get().item();
@@ -41,8 +37,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 .filter(e -> e.id().getPath().equals("grandmaster_diagram"))
                 .findFirst().get().item();
 
-        // FELINE SCHOOL - Steel based (melee/agility armor)
-        // Base -> Enhanced
         createSimpleArmorSetUpgrade(
                 "enhanced_feline",
                 Armors.felineSchoolArmorSet,
@@ -50,7 +44,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.STEEL_INGOT.item(),
                 Armors.enhancedFelineSchoolArmorSet
         );
-        // Enhanced -> Superior
         createSimpleArmorSetUpgrade(
                 "superior_feline",
                 Armors.enhancedFelineSchoolArmorSet,
@@ -58,7 +51,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.DARK_IRON_INGOT.item(),
                 Armors.superiorFelineSchoolArmorSet
         );
-        // Superior -> Mastercrafted
         createSimpleArmorSetUpgrade(
                 "mastercrafted_feline",
                 Armors.superiorFelineSchoolArmorSet,
@@ -66,7 +58,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.DARK_STEEL_INGOT.item(),
                 Armors.mastercraftedFelineSchoolArmorSet
         );
-        // Mastercrafted -> Grandmaster
         createSimpleArmorSetUpgrade(
                 "grandmaster_feline",
                 Armors.mastercraftedFelineSchoolArmorSet,
@@ -75,8 +66,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 Armors.grandmasterFelineSchoolArmorSet
         );
 
-        // GRIFFIN SCHOOL - Silver based (magic armor)
-        // Base -> Enhanced
         createSimpleArmorSetUpgrade(
                 "enhanced_griffin",
                 Armors.griffinArmorSet,
@@ -84,7 +73,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.SILVER_INGOT.item(),
                 Armors.enhancedGriffinArmorSet
         );
-        // Enhanced -> Superior
         createSimpleArmorSetUpgrade(
                 "superior_griffin",
                 Armors.enhancedGriffinArmorSet,
@@ -92,7 +80,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.METEORITE_INGOT.item(),
                 Armors.superiorGriffinArmorSet
         );
-        // Superior -> Mastercrafted
         createSimpleArmorSetUpgrade(
                 "mastercrafted_griffin",
                 Armors.superiorGriffinArmorSet,
@@ -100,7 +87,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.METEORITE_SILVER_INGOT.item(),
                 Armors.mastercraftedGriffinArmorSet
         );
-        // Mastercrafted -> Grandmaster
         createSimpleArmorSetUpgrade(
                 "grandmaster_griffin",
                 Armors.mastercraftedGriffinArmorSet,
@@ -109,8 +95,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 Armors.grandmasterGriffinArmorSet
         );
 
-        // URSINE SCHOOL - Steel based (heavy armor)
-        // Base -> Enhanced
         createSimpleArmorSetUpgrade(
                 "enhanced_ursine",
                 Armors.ursineArmorSet,
@@ -118,7 +102,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.STEEL_INGOT.item(),
                 Armors.enhancedUrsineArmorSet
         );
-        // Enhanced -> Superior
         createSimpleArmorSetUpgrade(
                 "superior_ursine",
                 Armors.enhancedUrsineArmorSet,
@@ -126,7 +109,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.DARK_IRON_INGOT.item(),
                 Armors.superiorUrsineArmorSet
         );
-        // Superior -> Mastercrafted
         createSimpleArmorSetUpgrade(
                 "mastercrafted_ursine",
                 Armors.superiorUrsineArmorSet,
@@ -134,7 +116,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.DARK_STEEL_INGOT.item(),
                 Armors.mastercraftedUrsineArmorSet
         );
-        // Mastercrafted -> Grandmaster
         createSimpleArmorSetUpgrade(
                 "grandmaster_ursine",
                 Armors.mastercraftedUrsineArmorSet,
@@ -143,8 +124,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 Armors.grandmasterUrsineArmorSet
         );
 
-        // WOLVEN SCHOOL - Silver based (hybrid armor)
-        // Base -> Enhanced
         createSimpleArmorSetUpgrade(
                 "enhanced_wolven",
                 Armors.wolvenArmorSet,
@@ -152,7 +131,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.SILVER_INGOT.item(),
                 Armors.enhancedWolvenArmorSet
         );
-        // Enhanced -> Superior
         createSimpleArmorSetUpgrade(
                 "superior_wolven",
                 Armors.enhancedWolvenArmorSet,
@@ -160,7 +138,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.METEORITE_INGOT.item(),
                 Armors.superiorWolvenArmorSet
         );
-        // Superior -> Mastercrafted
         createSimpleArmorSetUpgrade(
                 "mastercrafted_wolven",
                 Armors.superiorWolvenArmorSet,
@@ -168,7 +145,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
                 WitcherMaterials.METEORITE_SILVER_INGOT.item(),
                 Armors.mastercraftedWolvenArmorSet
         );
-        // Mastercrafted -> Grandmaster
         createSimpleArmorSetUpgrade(
                 "grandmaster_wolven",
                 Armors.mastercraftedWolvenArmorSet,
@@ -179,7 +155,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
     }
 
     private void generateSwordUpgrades() {
-        // Diamond -> Netherite upgrade (vanilla)
         createSimpleSmithingRecipe(
                 "netherite_witcher_sword",
                 WeaponsRegister.diamond_witcher_sword.item(),
@@ -190,8 +165,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
     }
 
     private void generateModdedSwordUpgrades() {
-        // Netherite -> Ruby (requires BetterNether)
-        // Find ruby sword from entries (conditionally registered)
         var rubySword = WeaponsRegister.entries.stream()
                 .filter(e -> e.id().getPath().equals("ruby_witcher_sword"))
                 .findFirst()
@@ -209,7 +182,6 @@ public class WitcherSmithingRecipeGenerator extends SmithingRecipeGenerator {
             );
         }
 
-        // Netherite -> Aeternium (requires BetterEnd)
         var aeterniumSword = WeaponsRegister.entries.stream()
                 .filter(e -> e.id().getPath().equals("aeternium_witcher_sword"))
                 .findFirst()

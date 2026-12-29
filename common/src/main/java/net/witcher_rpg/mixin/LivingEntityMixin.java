@@ -117,13 +117,11 @@ public abstract class LivingEntityMixin {
 
         Identifier spellId = process.id();
 
-        // Witcher Reflexes: block the next hit while the player is casting
         if (spellId.equals(Identifier.of(MOD_ID, "defensive_witcher_mechanics"))) {
             info.setReturnValue(true);
             return;
         }
 
-        // Whirl: stay in blocking state while casting
         if (spellId.equals(Identifier.of(MOD_ID, "whirl"))) {
             info.setReturnValue(true);
         }

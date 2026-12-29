@@ -50,10 +50,8 @@ public class WeaponsRegister {
         }
     }
 
-    /// MINECRAFT ATTRIBUTES
     private static final Identifier ATTACK_DAMAGE = Identifier.ofVanilla("generic.attack_damage");
     private static final Identifier ATTACK_SPEED = Identifier.ofVanilla("generic.attack_speed");
-    /// WITCHER ATTRIBUTES
     private static final Identifier ADRENALINE = Identifier.of("witcher_rpg:adrenaline_modifier");
     private static final Identifier AARD_INTENSITY = Identifier.of("witcher_rpg:aard_intensity");
     private static final Identifier AXII_INTENSITY = Identifier.of("witcher_rpg:axii_intensity");
@@ -61,11 +59,9 @@ public class WeaponsRegister {
     private static final Identifier QUEN_INTENSITY = Identifier.of("witcher_rpg:quen_intensity");
     private static final Identifier YRDEN_INTENSITY = Identifier.of("witcher_rpg:yrden_intensity");
     private static final Identifier SIGN_INTENSITY = Identifier.of("witcher_rpg:sign_intensity");
-    /// CRITICAL STRIKE MOD ATTRIBUTES
     private static final String CRIT_MOD_ID = "critical_strike";
     private static final Identifier CRIT_CHANCE_ID = Identifier.of(CRIT_MOD_ID, "chance");
     private static final Identifier CRIT_DAMAGE_ID = Identifier.of(CRIT_MOD_ID, "damage");
-    /// MRPG-LIB ATTRIBUTES
     private static final Identifier ARMOR_PIERCING = Identifier.of("mrpg_lib:armor_piercing");
     private static final Identifier BLEEDING_CHANCE = Identifier.of("mrpg_lib:bleeding_chance");
     private static final Identifier BURNING_CHANCE = Identifier.of("mrpg_lib:burning_chance");
@@ -101,7 +97,6 @@ public class WeaponsRegister {
         return TIER1_RUNESTONE_SLOTS;
     }
 
-    ///WITCHER PASSIVES
     public static Identifier silver_sword = WitcherPassives.silver_sword_passive().id();
     public static Identifier aerondight_passive = Identifier.of(MOD_ID, "aerondight_passive");
     public static Identifier reach_of_the_damned_passive = WitcherPassives.REACH_OF_THE_DAMNED_PASSIVE.id();
@@ -199,7 +194,6 @@ public class WeaponsRegister {
     private static final String BETTER_NETHER = "betternether";
     private static final String AETHER = "aether";
     private static final String ARSENAL = "arsenal";
-    //Registration
     public static void register(Map<String, WeaponConfig> configs) {
         if(Platform.util().isModLoaded(BETTER_NETHER) || WitcherClassMod.tweaksConfig.value.ignore_items_required_mods){
             var repair = ingredient("betternether:nether_ruby", Platform.util().isModLoaded(BETTER_NETHER), Items.NETHERITE_INGOT);

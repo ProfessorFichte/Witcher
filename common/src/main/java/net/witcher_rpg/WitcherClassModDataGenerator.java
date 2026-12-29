@@ -159,7 +159,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 
 		@Override
 		protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
-			///WEAPONS
 			generateWeaponTags(WeaponsRegister.entries);
 			generateWitcherWeaponTags(
 					WeaponsRegister.entries,WitcherItemTags.WITCHER_SWORDS
@@ -188,7 +187,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 							.toList(),
 					WitcherItemTags.RELIC_SWORDS_2
 			);
-			///ARMOR
 			generateArmorTags(
 					Armors.entries.stream().filter(entry -> magicArmorKeywords.stream().anyMatch(entry.name()::contains)).toList(),
 					RPGSeriesItemTags.ArmorMetaType.MAGIC
@@ -200,7 +198,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 			generateWitcherArmorTag(
 					Armors.entries,WitcherItemTags.WITCHER_ARMOR
 			);
-			///LOOT AFFILIATION
 			var lootAffiliationArmor = Armors.entries.stream()
 					.filter(entry -> !entry.name().startsWith("mastercrafted") && !entry.name().startsWith("grandmaster"))
 					.toList();
@@ -213,7 +210,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 				lootAffiliation.addOptionalTag(WitcherItemTags.WITCHER_SWORDS);
 				lootAffiliation.addTag(witcherGearTag);
 			}
-			///METAL TAGS (NeoForge convention, old Fabric tags stay as data files)
 			addMetalTags("ingots", WitcherMaterials.SILVER_INGOT, "silver", WitcherMaterials.METEORITE_SILVER_INGOT, null,
 					WitcherMaterials.STEEL_INGOT, "steel", WitcherMaterials.DARK_STEEL_INGOT, null,
 					WitcherMaterials.METEORITE_INGOT, "meteorite", WitcherMaterials.DARK_IRON_INGOT, "dark_iron",
@@ -221,7 +217,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 			addMetalTags("nuggets", WitcherMaterials.SILVER_NUGGET, "silver", WitcherMaterials.STEEL_NUGGET, "steel");
 			addMetalTags("raw_materials", WitcherMaterials.RAW_SILVER, "silver", WitcherMaterials.RAW_DARK_IRON, "dark_iron",
 					WitcherMaterials.METEORITE, "meteorite");
-			///RELICS
 			var glyphs0 = getOrCreateTagBuilder(WitcherItemTags.GLYPHS_0);
 			WitcherGlyphRunestones.entries.stream()
 					.filter(WitcherGlyphRunestones.Entry::isGlyph)
@@ -262,7 +257,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 			WitcherTrinkets.entries.stream()
 					.filter(entry -> trinkets1Keywords.stream().anyMatch(entry.name()::contains)).toList()
 					.forEach(entry -> trinkets1.addOptional(entry.id()));
-			///DIAGRAMS
 			var tier5ArmorTag = getOrCreateTagBuilder(RPGSeriesItemTags.LootTiers.get(5, RPGSeriesItemTags.LootCategory.ARMORS));
 			var enhanced = getOrCreateTagBuilder(WitcherItemTags.ENHANCED_DIAGRAMS);
 			WitcherArmorDiagrams.ENTRIES.stream()
@@ -283,7 +277,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 			WitcherArmorDiagrams.ENTRIES.stream()
 					.filter(entry -> entry.id().toString().toLowerCase().contains("grandmaster"))
 					.forEach(entry -> tier5ArmorTag.addOptional(entry.id()));
-			///MISC
 			WitcherMaterials.ENTRIES.stream()
 					.filter(entry -> entry.id().toString().toLowerCase().contains("dimeritium_ingot"))
 					.forEach(entry -> tier5ArmorTag.addOptional(entry.id()));
@@ -335,7 +328,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 		@Override
 		public void generateTranslations(RegistryWrapper.WrapperLookup wrapperLookup, FabricLanguageProvider.TranslationBuilder translationBuilder) {
 			translationBuilder.add("itemGroup.witcher_rpg.general", "Witcher");
-			/// ITEMS
 			WitcherTrinkets.entries.forEach(entry ->
 					translationBuilder.add(entry.item().get().getTranslationKey(), entry.translatedName())
 			);
@@ -380,7 +372,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 			translationBuilder.add("item.witcher_rpg.spell_book/fencing", "Witcher Techniques");
 			translationBuilder.add("item.witcher_rpg.spell_scroll/fencing", "Fencing Skill");
 			translationBuilder.add("item.witcher_rpg.master_spell_book", "Master Witcher Book");
-			/// SMITHING TEMPLATES
 			translationBuilder.add("item.witcher_rpg.enhanced_diagram", "Smithing Template");
 			translationBuilder.add( "smithing_template.witcher_rpg.enhanced.applies_to", "Witcher Gear");
 			translationBuilder.add( "smithing_template.witcher_rpg.enhanced.ingredients", "Steel Ingot / Silver Ingot");
@@ -412,7 +403,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 			translationBuilder.add("item.witcher_rpg.dimeritium_ingot.applies_to", "Mastercrafted Witcher Gear");
 			translationBuilder.add("item.witcher_rpg.smithing_template.hint", "Witcher Gear upgrade Ingot");
 
-			/// SPELLS
 			WitcherSpells.allEntries().stream()
 					.filter(entry -> !entry.id().getPath().startsWith("helpers/"))
 					.forEach(entry -> {
@@ -420,16 +410,13 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 						translationBuilder.add("spell." + id.getNamespace() + "." + id.getPath() + ".name" , entry.title());
 						translationBuilder.add("spell." + id.getNamespace() + "." + id.getPath() + ".description" , entry.description());
 					});
-			/// STATUS EFFECTS
 			WitcherStatusEffects.entries.forEach(entry -> {
 				translationBuilder.add(entry.effect.getTranslationKey(), entry.title);
 				translationBuilder.add(entry.effect.getTranslationKey() + ".description", entry.description);
 			});
-			/// SET BONUSES
 			SetBonuses.all.forEach(entry -> {
 				translationBuilder.add(EquipmentSet.translationKey(entry.id()), entry.title());
 			});
-			// ADVANCEMENTS
 			for (var entry : WitcherAdvancementProvider.getEntries()) {
 				translationBuilder.add(entry.titleKey(), entry.title());
 				translationBuilder.add(entry.descriptionKey(), entry.description());
@@ -438,11 +425,9 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 				translationBuilder.add(entry.titleKey(), entry.title());
 				translationBuilder.add(entry.descriptionKey(), entry.description());
 			}
-			/// BLOCKS
 			WitcherBlocks.all.forEach(entry -> {
 				translationBuilder.add(entry.block().getTranslationKey(), entry.translatedName());
 			});
-			///MISC
 			translationBuilder.add("filled_map.witcher_rpg.feline_hideouts", "Scavenger Hunt: Cat School Gear");
 			translationBuilder.add("filled_map.witcher_rpg.griffin_hideouts", "Scavenger Hunt: Griffin School Gear");
 			translationBuilder.add("filled_map.witcher_rpg.ursine_hideouts", "Scavenger Hunt: Bear School Gear");
@@ -453,7 +438,6 @@ public class WitcherClassModDataGenerator implements DataGeneratorEntrypoint {
 			translationBuilder.add("enchantment.witcher_rpg.sign_intensity.description", "Increases all kinds of sign spell damage you deal");
 
 			translationBuilder.add("entity.witcher_rpg.yrden_magical_trap", "Magical Trap");
-			///ATTRIBUTES
 			translationBuilder.add("attribute.name.witcher_rpg.adrenaline_modifier", "Adrenaline Gain");
 			translationBuilder.add("attribute.name.witcher_rpg.sign_intensity", "Sign Intensity");
 			translationBuilder.add("attribute.name.witcher_rpg.aard_intensity", "Aard Sign Intensity");

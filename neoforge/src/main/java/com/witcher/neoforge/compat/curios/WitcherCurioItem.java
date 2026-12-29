@@ -30,9 +30,8 @@ public class WitcherCurioItem extends Item implements ICurioItem {
         // Defensive copy: the default implementation's mutability is not part of the API contract.
         Multimap<RegistryEntry<EntityAttribute>, EntityAttributeModifier> modifiers = LinkedHashMultimap.create();
         modifiers.putAll(ICurioItem.super.getAttributeModifiers(slotContext, id, stack));
-        // `id` is already unique per equipped slot, so bonuses stack across slots. Tie the id
-        // to the item as well so quickly swapping a different item within the same slot doesn't
-        // reuse an id and trip vanilla's "Modifier is already applied" guard.
+        // The id is unique per slot, but swapping items within a slot would reuse it.
+        // With the item in the id, vanilla doesn't fail with "Modifier is already applied".
         var modifierId = id.withSuffixedPath("/" + Registries.ITEM.getId(stack.getItem()).getPath());
         for (var entry : this.customAttributes.modifiers()) {
             modifiers.put(entry.attribute(),

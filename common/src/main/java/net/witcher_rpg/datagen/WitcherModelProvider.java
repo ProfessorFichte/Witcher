@@ -132,7 +132,6 @@ public class WitcherModelProvider extends FabricModelProvider {
         textures.addProperty("layer0", MOD_ID + ":item/weapons/" + name);
         json.add("textures", textures);
 
-        // Add overrides for swords with charged variants
         if (name.equals("aerondight_sword")) {
             JsonArray overrides = new JsonArray();
             JsonObject override = new JsonObject();

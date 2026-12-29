@@ -196,7 +196,6 @@ public class WitcherSpells {
     public static final String MONSTER_HUNTER =  "monster_hunter";
     public static final String MUTANT = "mutant";
     public static final String SIGNS =  "signs";
-    ///ACTIVE SPELLS
     public static final Entry AARD = add(aard());
     private static Entry aard() {
         var id = Identifier.of(MOD_ID, "aard");
@@ -785,7 +784,6 @@ public class WitcherSpells {
         return new Entry(id, spell, title, description).book(Book.SIGNS);
     }
 
-    /// FENCING ACTIVE SPELLS
     public static Entry fast_attack = add(fast_attack());
     private static Entry fast_attack() {
         var id = Identifier.of(MOD_ID, "fast_attack");
@@ -1064,7 +1062,6 @@ public class WitcherSpells {
         return new Entry(id, spell, title, description).book(Book.FENCING);
     }
 
-    /// ACTIVE SPELL HELPER IMPACTS
     public static final Entry yrden_glyph_impact = add(yrden_glyph_impact());
     private static Entry yrden_glyph_impact() {
         var id = Identifier.of(MOD_ID, "helpers/yrden_glyph_impact");
@@ -1154,7 +1151,6 @@ public class WitcherSpells {
 
         return new Entry(id, spell, title, description);
     }
-    /// WEAPON SKILLS
     public static final Entry defensive_witcher_mechanics = add(defensive_witcher_mechanics());
     private static Entry defensive_witcher_mechanics() {
         var id = Identifier.of(MOD_ID, "defensive_witcher_mechanics");

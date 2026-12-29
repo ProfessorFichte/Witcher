@@ -113,7 +113,6 @@ public class WitcherClassMod {
 		}
 		WitcherSpellSchools.initialize();
 		CustomSpellImpacts.registerCustomImpacts();
-		/// SPECIFIC LOOT INJECTIONS
 		PlatformEvents.onLootTableModify(context -> {
 			var tableId = context.tableId().toString();
 			if (!lootInjectionConfig.value.entries.containsKey(tableId)) {
@@ -121,7 +120,6 @@ public class WitcherClassMod {
 			}
 			WitcherLootInjector.configure(context.registries(), context.tableId(), context::addPool);
 		});
-		/// TAG BASED LOOT INJECTION
 		LootHelper.TAG_CACHE.refresh();
 		PlatformEvents.onLootTableModify(context -> {
 			LootHelper.configure(context.registries(), context.tableId(), context.existingPools(), context::addPool, lootEquipmentConfig.value, "witcher_rpg");

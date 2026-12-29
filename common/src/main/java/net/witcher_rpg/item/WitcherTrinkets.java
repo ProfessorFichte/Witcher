@@ -148,7 +148,6 @@ public class WitcherTrinkets {
 
 
 
-    //WITCHER MEDALLIONS
     public static final Entry BEAR_SCHOOL_MEDALLION = add(new Entry(10, "bear_school_medallion", "Bear School Medallion"))
             .config(new TrinketConfig.Entry()
                     .withAttributes(List.of(
@@ -189,7 +188,6 @@ public class WitcherTrinkets {
             )
             .spell(SpellContainers.forRelic(WitcherModifiers.increased_medallion_senses.id()))
             .component(SpellDataComponents.EQUIPMENT_SET, SetBonuses.grandmaster_wolven.id());
-    ///TRINKETS
     public static final Entry PURE_SILVER = add(new Entry(10, "pure_silver", "Pure Silver"))
             .spell(SpellContainers.forRelic(WitcherPassives.pure_silver.id()))
             .config(new TrinketConfig.Entry()

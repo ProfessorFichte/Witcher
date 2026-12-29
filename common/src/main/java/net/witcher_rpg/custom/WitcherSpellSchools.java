@@ -96,7 +96,6 @@ public class WitcherSpellSchools {
         SpellSchools.configureSpellHaste(SIGN);
         SpellSchools.configureSpellCritChance(SIGN);
         SpellSchools.register(SIGN);
-        ///AARD
         AARD.addSource(SpellSchool.Trait.POWER, SpellSchool.Apply.ADD, query -> {
             var power = query.entity().getAttributeValue(WitcherSpellSchools.AARD.attributeEntry);
             var power2 = query.entity().getAttributeValue(SpellSchools.LIGHTNING.attributeEntry);
@@ -132,7 +131,6 @@ public class WitcherSpellSchools {
         SpellSchools.configureSpellHaste(AARD);
         SpellSchools.configureSpellCritChance(AARD);
         SpellSchools.register(AARD);
-        ///AXII
         AXII.addSource(SpellSchool.Trait.POWER, SpellSchool.Apply.ADD, query -> {
             var power = query.entity().getAttributeValue(WitcherSpellSchools.AXII.attributeEntry);
             var power2 = query.entity().getAttributeValue(SpellSchools.SOUL.attributeEntry);
@@ -168,7 +166,6 @@ public class WitcherSpellSchools {
         SpellSchools.configureSpellHaste(AXII);
         SpellSchools.configureSpellCritChance(AXII);
         SpellSchools.register(AXII);
-        ///IGNI
         IGNI.addSource(SpellSchool.Trait.POWER, SpellSchool.Apply.ADD, query -> {
             var power = query.entity().getAttributeValue(WitcherSpellSchools.IGNI.attributeEntry);
             var power2 = query.entity().getAttributeValue(SpellSchools.FIRE.attributeEntry);
@@ -204,7 +201,6 @@ public class WitcherSpellSchools {
         SpellSchools.configureSpellHaste(IGNI);
         SpellSchools.configureSpellCritChance(IGNI);
         SpellSchools.register(IGNI);
-        ///QUEN
         QUEN.addSource(SpellSchool.Trait.POWER, SpellSchool.Apply.ADD, query -> {
             var power = query.entity().getAttributeValue(WitcherSpellSchools.QUEN.attributeEntry);
             var power2 = query.entity().getAttributeValue(SpellSchools.LIGHTNING.attributeEntry);
@@ -240,7 +236,6 @@ public class WitcherSpellSchools {
         SpellSchools.configureSpellHaste(QUEN);
         SpellSchools.configureSpellCritChance(QUEN);
         SpellSchools.register(QUEN);
-        ///YRDEN
         YRDEN.addSource(SpellSchool.Trait.POWER, SpellSchool.Apply.ADD, query -> {
             var power = query.entity().getAttributeValue(WitcherSpellSchools.YRDEN.attributeEntry);
             var power2 = query.entity().getAttributeValue(SpellSchools.ARCANE.attributeEntry);
@@ -284,7 +279,7 @@ public class WitcherSpellSchools {
         if (Platform.util().isModLoaded("critical_strike")) {
             WITCHER_MELEE.addSource(SpellSchool.Trait.CRIT_CHANCE, SpellSchool.Apply.ADD, query ->  {
                 var value = query.entity().getAttributeValue(CriticalStrikeAttributes.CHANCE.attributeEntry);
-                return (double) CriticalStrikeAttributes.CHANCE.asChance(value); // 0.2
+                return (double) CriticalStrikeAttributes.CHANCE.asChance(value);
             });
             WITCHER_MELEE.addSource(SpellSchool.Trait.CRIT_DAMAGE, SpellSchool.Apply.ADD, query -> {
                 var value = query.entity().getAttributeValue(CriticalStrikeAttributes.DAMAGE.attributeEntry);

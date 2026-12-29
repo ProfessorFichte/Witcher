@@ -38,34 +38,24 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void generate(RecipeExporter exporter) {
-        // WITCHER SWORDS - Shaped Crafting
         generateSwordRecipes(exporter);
 
-        // SPELL BOOKS - Shapeless Crafting
         generateSpellBookRecipes(exporter);
 
-        // WITCHER ARMOR - Shaped Crafting (base tier only, upgrades handled by SmithingRecipeGenerator)
         generateArmorRecipes(exporter);
 
-        // WITCHER DIAGRAMS
         generateDiagramRecipes(exporter);
 
-        // MATERIALS - Smelting, Blasting, and Crafting
         generateMaterialRecipes(exporter);
 
-        // TRINKET RECIPES (Medallions and Glyphs)
         generateTrinketRecipes(exporter);
 
-        // GEM CUT TIER UPGRADE (cut-preserving Glyph/Runestone tier upgrade)
         ComplexRecipeJsonBuilder.create(GemCutUpgradeRecipe::new)
                 .offerTo(exporter, id("gem_cut_upgrade"));
 
-        // GEM CUT CRAFTING (raw item + catalyst -> cut, bypassing Jewelry's cutting table)
         ComplexRecipeJsonBuilder.create(GemCutCraftingRecipe::new)
                 .offerTo(exporter, id("gem_cut_crafting"));
 
-        // LESSER RUNESTONE / LESSER GLYPH OF INFUSION (base items; items only exist if Jewelry is installed,
-        // so these recipes are harmlessly skipped by the recipe manager otherwise)
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, WitcherGlyphRunestones.LESSER_RUNESTONE.item().get())
                 .pattern(" S ")
                 .pattern("SGS")
@@ -84,24 +74,18 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
                 .offerTo(exporter);
 
-        // DISASSEMBLY RECIPES (Smelting armor/weapons back into materials)
         generateDisassemblyRecipes(exporter);
 
-        // UNCRAFTING RECIPES (Glyphs and Runestones back to stone)
         generateUncraftingRecipes(exporter);
 
-        // MODDED SWORD RECIPES - With mod load conditions
         generateModdedSwordRecipes(exporter);
     }
 
     private void generateSwordRecipes(RecipeExporter exporter) {
-        // Iron Witcher Sword
         createSwordRecipe(exporter, WeaponsRegister.iron_witcher_sword.item(), Items.IRON_INGOT);
 
-        // Golden Witcher Sword
         createSwordRecipe(exporter, WeaponsRegister.golden_witcher_sword.item(), Items.GOLD_INGOT);
 
-        // Diamond Witcher Sword
         var hardenedLeather = getOrFallback(Identifier.of("mrpg_lib", "hardened_leather"), Items.LEATHER);
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.diamond_witcher_sword.item())
                 .pattern(" W ")
@@ -112,7 +96,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.DIAMOND), conditionsFromItem(Items.DIAMOND))
                 .offerTo(exporter);
 
-        // Steel Witcher Sword - uses steel ingots
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.steel_witcher_sword.item())
                 .pattern(" W ")
                 .pattern("WWW")
@@ -122,7 +105,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(WitcherMaterials.STEEL_INGOT.item()), conditionsFromItem(WitcherMaterials.STEEL_INGOT.item()))
                 .offerTo(exporter);
 
-        // Silver Witcher Sword
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.witcher_silver_sword.item())
                 .pattern(" W ")
                 .pattern("WWW")
@@ -132,7 +114,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(WitcherMaterials.SILVER_INGOT.item()), conditionsFromItem(WitcherMaterials.SILVER_INGOT.item()))
                 .offerTo(exporter);
 
-        // Dark Iron Witcher Sword
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.dark_iron_witcher_sword.item())
                 .pattern(" W ")
                 .pattern("WWW")
@@ -142,7 +123,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(WitcherMaterials.DARK_IRON_INGOT.item()), conditionsFromItem(WitcherMaterials.DARK_IRON_INGOT.item()))
                 .offerTo(exporter);
 
-        // Dark Steel Witcher Sword - crafted using netherite scrap
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.dark_steel_witcher_sword.item())
                 .pattern(" W ")
                 .pattern("WWW")
@@ -152,7 +132,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(WitcherMaterials.DARK_STEEL_INGOT.item()), conditionsFromItem(WitcherMaterials.DARK_STEEL_INGOT.item()))
                 .offerTo(exporter);
 
-        // Meteorite Witcher Sword
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.witcher_meteorite_sword.item())
                 .pattern(" W ")
                 .pattern("WWW")
@@ -162,7 +141,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(WitcherMaterials.METEORITE_INGOT.item()), conditionsFromItem(WitcherMaterials.METEORITE_INGOT.item()))
                 .offerTo(exporter);
 
-        // Meteorite Silver Witcher Sword
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.witcher_meteorite_silver_sword.item())
                 .pattern(" W ")
                 .pattern("WWW")
@@ -174,9 +152,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
     }
 
     private void generateModdedSwordRecipes(RecipeExporter exporter) {
-        // Aeternium Witcher Sword - requires BetterEnd (handled in smithing recipes)
-        // Ruby Witcher Sword - requires BetterNether (handled in smithing recipes)
-        // Note: Smithing recipes with mod conditions are generated in WitcherSmithingRecipeGenerator
     }
 
     private void createSwordRecipe(RecipeExporter exporter, Item result, Item material) {
@@ -221,7 +196,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
     private void generateSpellBookRecipes(RecipeExporter exporter) {
         var hardenedLeather = getOrFallback(Identifier.of("mrpg_lib", "hardened_leather"), Items.LEATHER);;
 
-        // Master Spell Book - combines base signs and fencing
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WitcherMaterials.MASTER_BOOK())
                 .pattern("RRR")
                 .pattern("BCB")
@@ -236,29 +210,23 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
 
     private void generateArmorRecipes(RecipeExporter exporter) {
         var hardenedLeather = getOrFallback(Identifier.of("mrpg_lib", "hardened_leather"), Items.LEATHER);
-        // Base Witcher Armor - Tier 1
         createArmorSet(exporter, "witcher", Items.LEATHER, hardenedLeather,
                 Armors.witcherArmorSet);
 
-        // Feline School Armor - Tier 1 (Light/Agility Melee)
         createArmorSet(exporter, "feline", WitcherMaterials.STEEL_INGOT.item(), Items.WHITE_WOOL,
                 Armors.felineSchoolArmorSet);
 
-        // Griffin School Armor - Tier 1 (Signs)
         createArmorSet(exporter, "griffin", WitcherMaterials.SILVER_INGOT.item(), Items.LEATHER,
                 Armors.griffinArmorSet);
 
-        // Ursine School Armor - Tier 1 (Heavy/Tank)
         createArmorSet(exporter, "ursine", WitcherMaterials.STEEL_INGOT.item(), Items.CHAIN,
                 Armors.ursineArmorSet);
 
-        // Wolven School Armor - Tier 1 (Hybrid)
         createArmorSet(exporter, "wolven", WitcherMaterials.SILVER_INGOT.item(), hardenedLeather,
                 Armors.wolvenArmorSet);
     }
 
     private void createArmorSet(RecipeExporter exporter, String name, Item primary, Item secondary, Armor.Set armorSet) {
-        // Helmet
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, (Item) armorSet.head)
                 .pattern("PSP")
                 .pattern("X X")
@@ -268,7 +236,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(primary), conditionsFromItem(primary))
                 .offerTo(exporter, id(name + "_head"));
 
-        // Chestplate
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, (Item) armorSet.chest)
                 .pattern("P P")
                 .pattern("PXP")
@@ -279,7 +246,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(primary), conditionsFromItem(primary))
                 .offerTo(exporter, id(name + "_chest"));
 
-        // Leggings
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, (Item) armorSet.legs)
                 .pattern("PPP")
                 .pattern("S S")
@@ -289,7 +255,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(primary), conditionsFromItem(primary))
                 .offerTo(exporter, id(name + "_legs"));
 
-        // Boots
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, (Item) armorSet.feet)
                 .pattern("S S")
                 .pattern("P P")
@@ -327,8 +292,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
     }
 
     private void generateMaterialRecipes(RecipeExporter exporter) {
-        // ===== SILVER =====
-        // Raw Silver Block
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, Blocks.RAW_SILVER_BLOCK)
                 .pattern("###")
                 .pattern("###")
@@ -341,7 +304,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Blocks.RAW_SILVER_BLOCK), conditionsFromItem(Blocks.RAW_SILVER_BLOCK))
                 .offerTo(exporter, id("raw_silver_from_block"));
 
-        // Silver Ingot Smelting from Raw Silver
         offerWitcherSmelting(exporter, List.of(WitcherMaterials.RAW_SILVER.item()),
                 RecipeCategory.MISC, WitcherMaterials.SILVER_INGOT.item(),
                 1.0f, 200, "silver");
@@ -349,7 +311,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 RecipeCategory.MISC, WitcherMaterials.SILVER_INGOT.item(),
                 1.0f, 100, "silver");
 
-        // Silver Block
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, Blocks.SILVER_BLOCK)
                 .pattern("###")
                 .pattern("###")
@@ -362,7 +323,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Blocks.SILVER_BLOCK), conditionsFromItem(Blocks.SILVER_BLOCK))
                 .offerTo(exporter, id("silver_ingot_from_block"));
 
-        // Silver Ingot <-> Nuggets
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, WitcherMaterials.SILVER_NUGGET.item(), 9)
                 .input(WitcherMaterials.SILVER_INGOT.item())
                 .criterion(hasItem(WitcherMaterials.SILVER_INGOT.item()), conditionsFromItem(WitcherMaterials.SILVER_INGOT.item()))
@@ -375,13 +335,10 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(WitcherMaterials.SILVER_NUGGET.item()), conditionsFromItem(WitcherMaterials.SILVER_NUGGET.item()))
                 .offerTo(exporter, id("silver_ingot_from_nuggets"));
 
-        // ===== STEEL =====
-        // Steel Ingot from Iron (blasting only)
         offerWitcherBlasting(exporter, List.of(Items.IRON_INGOT),
                 RecipeCategory.MISC, WitcherMaterials.STEEL_INGOT.item(),
                 0.5f, 100, "steel");
 
-        // Steel Block
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, Blocks.STEEL_BLOCK)
                 .pattern("###")
                 .pattern("###")
@@ -394,7 +351,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Blocks.STEEL_BLOCK), conditionsFromItem(Blocks.STEEL_BLOCK))
                 .offerTo(exporter, id("steel_ingot_from_block"));
 
-        // Steel Ingot <-> Nuggets
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, WitcherMaterials.STEEL_NUGGET.item(), 9)
                 .input(WitcherMaterials.STEEL_INGOT.item())
                 .criterion(hasItem(WitcherMaterials.STEEL_INGOT.item()), conditionsFromItem(WitcherMaterials.STEEL_INGOT.item()))
@@ -407,8 +363,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(WitcherMaterials.STEEL_NUGGET.item()), conditionsFromItem(WitcherMaterials.STEEL_NUGGET.item()))
                 .offerTo(exporter, id("steel_ingot_from_nuggets"));
 
-        // ===== DARK IRON =====
-        // Dark Iron Ingot from Raw Dark Iron
         offerWitcherSmelting(exporter, List.of(WitcherMaterials.RAW_DARK_IRON.item()),
                 RecipeCategory.MISC, WitcherMaterials.DARK_IRON_INGOT.item(),
                 1.0f, 200, "dark_iron");
@@ -416,7 +370,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 RecipeCategory.MISC, WitcherMaterials.DARK_IRON_INGOT.item(),
                 1.0f, 100, "dark_iron");
 
-        // Dark Iron Block
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, Blocks.DARK_IRON_BLOCK)
                 .pattern("###")
                 .pattern("###")
@@ -429,8 +382,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Blocks.DARK_IRON_BLOCK), conditionsFromItem(Blocks.DARK_IRON_BLOCK))
                 .offerTo(exporter, id("dark_iron_ingot_from_block"));
 
-        // ===== DARK STEEL =====
-        // Dark Steel INGOT
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, WitcherMaterials.DARK_STEEL_INGOT.item())
                 .pattern("SSS")
                 .pattern("SNN")
@@ -441,7 +392,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(WitcherMaterials.DARK_IRON_INGOT.item()),
                         conditionsFromItem(WitcherMaterials.DARK_IRON_INGOT.item()))
                 .offerTo(exporter);
-        // Dark Steel Block
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, Blocks.DARK_STEEL_BLOCK)
                 .pattern("###")
                 .pattern("###")
@@ -454,8 +404,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Blocks.DARK_STEEL_BLOCK), conditionsFromItem(Blocks.DARK_STEEL_BLOCK))
                 .offerTo(exporter, id("dark_steel_ingot_from_block"));
 
-        // ===== METEORITE =====
-        // Meteorite Ingot from Meteorite (raw ore)
         offerWitcherSmelting(exporter, List.of(WitcherMaterials.METEORITE.item()),
                 RecipeCategory.MISC, WitcherMaterials.METEORITE_INGOT.item(),
                 1.0f, 200, "meteorite");
@@ -463,7 +411,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 RecipeCategory.MISC, WitcherMaterials.METEORITE_INGOT.item(),
                 1.0f, 100, "meteorite");
 
-        // Meteorite Block
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, Blocks.METEORITE_BLOCK)
                 .pattern("###")
                 .pattern("###")
@@ -476,8 +423,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Blocks.METEORITE_BLOCK), conditionsFromItem(Blocks.METEORITE_BLOCK))
                 .offerTo(exporter, id("meteorite_ingot_from_block"));
 
-        // ===== METEORITE SILVER =====
-        // Meteorite Silver Ingot Crafting (Meteorite + Silver)
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, WitcherMaterials.METEORITE_SILVER_INGOT.item())
                 .pattern("SSS")
                 .pattern("SNN")
@@ -489,7 +434,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
                         conditionsFromItem(WitcherMaterials.METEORITE_INGOT.item()))
                 .offerTo(exporter);
 
-        // Meteorite Silver Block
         ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, Blocks.METEORITE_SILVER_BLOCK)
                 .pattern("###")
                 .pattern("###")
@@ -504,7 +448,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
     }
 
     private void generateTrinketRecipes(RecipeExporter exporter) {
-        // School Medallions
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WitcherTrinkets.BEAR_SCHOOL_MEDALLION.item().get())
                 .pattern("BEB")
                 .pattern("CAC")
@@ -560,7 +503,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
     }
 
     private void generateDisassemblyRecipes(RecipeExporter exporter) {
-        // Armor Disassembly
         disassembleArmor(exporter, Armors.witcherArmorSet, Items.LEATHER);
         disassembleArmor(exporter, Armors.felineSchoolArmorSet, WitcherMaterials.STEEL_NUGGET.item());
         disassembleArmor(exporter, Armors.enhancedFelineSchoolArmorSet, WitcherMaterials.STEEL_NUGGET.item());
@@ -575,7 +517,6 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
         disassembleArmor(exporter, Armors.enhancedWolvenArmorSet, WitcherMaterials.SILVER_NUGGET.item());
         disassembleArmor(exporter, Armors.superiorWolvenArmorSet, WitcherMaterials.SILVER_NUGGET.item());
 
-        // Weapon Disassembly
         disassemble(exporter,
                 WeaponsRegister.entries.stream()
                         .filter(entry -> entry.id().getPath().contains("gold"))
@@ -642,44 +583,37 @@ public class WitcherRecipeProvider extends FabricRecipeProvider {
     }
 
     private void generateUncraftingRecipes(RecipeExporter exporter) {
-        // Uncraft Lesser Glyphs (glyphs_0) back to stone
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, Items.STONE)
                 .input(Ingredient.fromTag(WitcherItemTags.GLYPHS_0))
                 .criterion("has_lesser_glyph", conditionsFromTag(WitcherItemTags.GLYPHS_0))
                 .offerTo(exporter, id("uncraft_lesser_glyph"));
 
-        // Uncraft Glyphs (glyphs_1) back to stone
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, Items.STONE)
                 .input(Ingredient.fromTag(WitcherItemTags.GLYPHS_1))
                 .criterion("has_glyph", conditionsFromTag(WitcherItemTags.GLYPHS_1))
                 .offerTo(exporter, id("uncraft_glyph"));
 
-        // Uncraft Greater Glyphs (glyphs_2) back to stone
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, Items.STONE)
                 .input(Ingredient.fromTag(WitcherItemTags.GLYPHS_2))
                 .criterion("has_greater_glyph", conditionsFromTag(WitcherItemTags.GLYPHS_2))
                 .offerTo(exporter, id("uncraft_greater_glyph"));
 
-        // Uncraft Lesser Runestones (runestones_0) back to stone
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, Items.STONE)
                 .input(Ingredient.fromTag(WitcherItemTags.RUNESTONES_0))
                 .criterion("has_lesser_runestone", conditionsFromTag(WitcherItemTags.RUNESTONES_0))
                 .offerTo(exporter, id("uncraft_lesser_runestone"));
 
-        // Uncraft Runestones (runestones_1) back to stone
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, Items.STONE)
                 .input(Ingredient.fromTag(WitcherItemTags.RUNESTONES_1))
                 .criterion("has_runestone", conditionsFromTag(WitcherItemTags.RUNESTONES_1))
                 .offerTo(exporter, id("uncraft_runestone"));
 
-        // Uncraft Greater Runestones (runestones_2) back to stone
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, Items.STONE)
                 .input(Ingredient.fromTag(WitcherItemTags.RUNESTONES_2))
                 .criterion("has_greater_runestone", conditionsFromTag(WitcherItemTags.RUNESTONES_2))
                 .offerTo(exporter, id("uncraft_greater_runestone"));
     }
 
-    // Helper class for block item references
     private static class Blocks {
         public static final Item RAW_SILVER_BLOCK = WitcherBlocks.RAW_SILVER_BLOCK.item();
         public static final Item SILVER_BLOCK = WitcherBlocks.SILVER_BLOCK.item();

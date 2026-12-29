@@ -43,8 +43,6 @@ public class WitcherPassives {
         return entry;
     }
 
-    /// PASSIVE SPELLS
-    /// GENERIC PASSIVE WITCHER TRAITS
     public static final Entry griffin_school_technique = add(griffin_school_technique());
     private static Entry griffin_school_technique() {
         var id = Identifier.of(MOD_ID, "passives/griffin_school_technique");
@@ -230,7 +228,6 @@ public class WitcherPassives {
 
         return new Entry(id, spell, title, description);
     }
-    //// WITCHER RELIC SPELLS
     public static final Entry ROSE_OF_REMEMBRANCE = add(rose_of_remembrance());
     private static Entry rose_of_remembrance() {
         var id = Identifier.of(MOD_ID, "trinket_passives/rose_of_remembrance");
@@ -330,7 +327,6 @@ public class WitcherPassives {
         configureCooldown(spell, 1);
         return new Entry(id, spell, title, description);
     }
-    /// GRANDMASTER SET PASSIVES
     public static final Entry grandmaster_feline = add(grandmaster_feline());
     private static Entry grandmaster_feline() {
         var id = Identifier.of(MOD_ID, "equipment_set_passives/grandmaster_feline");
@@ -441,7 +437,6 @@ public class WitcherPassives {
 
         return new Entry(id, spell, title, description);
     }
-    /// SWORD PASSIVE SPELLS
     public static final Entry AERONDIGHT_PASSIVE = add(aerondight_passive());
     public static Entry aerondight_passive() {
         var id = Identifier.of(MOD_ID, "weapon_passives/aerondight_passive");
@@ -639,7 +634,6 @@ public class WitcherPassives {
 
         return new Entry(id, spell, title, description);
     }
-    /// ROLL & COMBAT PASSIVES
     public static final Entry strong_crippling_strikes = add(strong_crippling_strikes());
     private static Entry strong_crippling_strikes() {
         var id = Identifier.of(MOD_ID, "passives/strong_crippling_strikes");

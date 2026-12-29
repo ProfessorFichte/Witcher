@@ -97,13 +97,11 @@ public class WitcherGlyphRunestones {
         return entry;
     }
 
-    ///GLYPHS
     public static final Entry LESSER_GLYPH_OF_INFUSION = glyph("lesser_glyph_of_infusion", "Lesser Glyph of Infusion",
             true, Identifier.of(MOD_ID, "lesser_glyph_of_infusion").toTranslationKey("item") + ".tooltip");
     public static final Entry GLYPH = glyph("glyph", "Glyph");
     public static final Entry GREATER_GLYPH = glyph("greater_glyph", "Greater Glyph");
 
-    ///RUNESTONES
     public static final Entry LESSER_RUNESTONE = runestone("lesser_runestone", "Lesser Runestone",
             true, Identifier.of(MOD_ID, "lesser_runestone").toTranslationKey("item") + ".tooltip");
     public static final Entry RUNESTONE = runestone("runestone", "Runestone");

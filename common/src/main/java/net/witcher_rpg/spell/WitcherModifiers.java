@@ -38,7 +38,6 @@ public class WitcherModifiers {
         return entry;
     }
 
-    /// GEMERIC WITCHER MEDALLION PASSIVE
     public static final Entry increased_medallion_senses = add(increased_medallion_senses());
     private static Entry increased_medallion_senses() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/increased_medallion_senses");
@@ -54,7 +53,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description);
     }
-    ///GLYPH MODIFERS
     public static final Entry GREATER_AARD_GLYPH = add(greater_aard_glyph());
     private static Entry greater_aard_glyph() {
         var id = Identifier.of(MOD_ID, "glyph_modifiers/greater_aard_glyph");
@@ -147,7 +145,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description);
     }
-    ///EQUIPMENT SET MODIFERS
     public static Entry improved_whirl = add(improved_whirl());
     private static Entry improved_whirl() {
         var id = Identifier.of(MOD_ID, "equipment_set_modifiers/improved_whirl");
@@ -209,7 +206,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description);
     }
-    //// SKILL TREE MODIFERS
     public static final Entry aard_far_reach = add(aard_far_reach());
     private static Entry aard_far_reach() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/aard_far_reach");
@@ -308,7 +304,6 @@ public class WitcherModifiers {
         SpellBuilder.Cost.cooldown(spell, 0.5F);
         return new Entry(id, spell, title, description);
     }
-    /// AXII MODIFIERS
     public static final Entry axii_lethargy = add(axii_lethargy());
     private static Entry axii_lethargy() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/axii_lethargy");
@@ -399,7 +394,6 @@ public class WitcherModifiers {
         SpellBuilder.Cost.cooldown(spell, 5.0F);
         return new Entry(id, spell, title, description);
     }
-    /// IGNI MODIFIERS
     public static Entry igni_melt_armor = add(igni_melt_armor());
     private static Entry igni_melt_armor() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/igni_melt_armor");
@@ -502,7 +496,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description);
     }
-    /// QUEN MODIFIERS
     public static final Entry quen_exploding_shield = add(quen_exploding_shield());
     private static Entry quen_exploding_shield() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/quen_exploding_shield");
@@ -563,7 +556,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description);
     }
-    /// FAST ATTACK MODIFIERS
     public static final Entry muscle_memory = add(muscle_memory());
     private static Entry muscle_memory() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/muscle_memory");
@@ -595,7 +587,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description, null);
     }
-    /// STRONG ATTACK MODIFIERS
     public static final Entry strength_training = add(strength_training());
     private static Entry strength_training() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/strength_training");
@@ -660,7 +651,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description);
     }
-    /// YRDEN MODIFIERS
     public static final Entry yrden_sustained_glyphs = add(yrden_sustained_glyphs());
     private static Entry yrden_sustained_glyphs() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/yrden_sustained_glyphs");
@@ -721,7 +711,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description);
     }
-    /// DEFENSE MODIFIERS
     public static Entry witcher_reflexes_boost_a = add(witcher_reflexes_boost_a());
     private static Entry witcher_reflexes_boost_a() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/witcher_reflexes_boost_a");
@@ -753,7 +742,6 @@ public class WitcherModifiers {
 
         return new Entry(id, spell, title, description);
     }
-    /// SKILL TREE ADD-ON MODIFIERS
     public static Entry fast_precise_blows = add(fast_precise_blows());
     private static Entry fast_precise_blows() {
         var id = Identifier.of(MOD_ID, "spell_modifiers/fast_precise_blows");

@@ -33,7 +33,6 @@ public class Defaults {
         var items = itemLootConfig.injectors;
         var items_regex = itemLootConfig.regex_injectors;
 
-        ///WITCHER LOOT TABLES
         List.of("witcher_rpg:chests/witcher_grave").
                 forEach(id ->
                         items.put(id, new LootConfig.Pool()
@@ -68,7 +67,6 @@ public class Defaults {
                         ));
 
 
-        ///THE CONJUNCTION OF THE SPHERES LOOT TABLES
         List.of("tcots_witcher:chests/village/desert_herbalist",
                         "tcots_witcher:chests/village/plains_herbalist",
                         "tcots_witcher:chests/village/savanna_herbalist",
@@ -113,7 +111,6 @@ public class Defaults {
                                 .add(WRS1, true)
                         ));
 
-        /// VANILLA MINECRAFT LOOT TABLES
         List.of("minecraft:chests/bastion_treasure")
                 .forEach(id -> items.put(id, new LootConfig.Pool()
                         .rolls(0.75)

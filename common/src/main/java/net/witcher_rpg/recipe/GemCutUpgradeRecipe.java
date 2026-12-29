@@ -126,16 +126,8 @@ public class GemCutUpgradeRecipe extends SpecialCraftingRecipe {
     private record Resolution(Item resultItem, Identifier nextCutId) {
     }
 
-    /**
-     * A plain {@code Ingredient} match (vanilla's own {@link net.minecraft.recipe.Ingredient#test})
-     * only ever compares {@code ItemStack.getItem()} and ignores data components, so any
-     * data-driven "4 raw items -> next tier" recipe would match cut and uncut stacks identically.
-     * This recipe therefore has to subsume that plain upgrade case too (falling back to an
-     * uncut result when the four inputs don't share one cut) rather than coexist with a
-     * separate JSON recipe for the same four-identical-item shape: two crafting-table recipes
-     * that both match the same input resolve to whichever one {@code RecipeManager} happens to
-     * iterate first, which is load-order dependent and silently drops the cut in practice.
-     */
+    // Plain ingredients ignore data components, so this recipe also covers the uncut upgrade.
+    // Gems with different cuts give an uncut result.
     private static Resolution resolve(CraftingRecipeInput input) {
         Item commonItem = null;
         RegistryEntry<GemCut> commonCut = null;

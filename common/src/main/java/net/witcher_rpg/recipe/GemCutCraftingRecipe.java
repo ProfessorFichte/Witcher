@@ -21,12 +21,7 @@ import net.witcher_rpg.compat.jewelry.WitcherGlyphRunestones;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Crafts a cut directly onto a raw item using a base item + a themed catalyst item,
- * entirely bypassing Jewelry's own Gem Cutting Table. Entries are a simple lookup table
- * keyed by (base item, catalyst item); add more via {@link #register} as the full
- * glyph/runestone catalyst list gets decided.
- */
+// Skips Jewelry's gem cutting table. Entries are looked up by base item and catalyst.
 public class GemCutCraftingRecipe extends SpecialCraftingRecipe {
     public record Key(Item baseItem, Item catalyst) {
     }

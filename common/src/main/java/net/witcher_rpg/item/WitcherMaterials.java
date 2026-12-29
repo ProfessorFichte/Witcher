@@ -116,7 +116,6 @@ public class WitcherMaterials {
             new Item.Settings()
     ));
 
-    // Container for MASTER_BOOK - initialized during registration
     private static final Container MASTER_BOOK_CONTAINER = new Container();
     public static MasterSpellBook MASTER_BOOK() {
         return (MasterSpellBook) MASTER_BOOK_CONTAINER.item;

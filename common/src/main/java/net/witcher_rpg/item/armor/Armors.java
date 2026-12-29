@@ -113,13 +113,10 @@ public class Armors {
     private static final Identifier CRIT_CHANCE_ID = Identifier.of(CRIT_MOD_ID, "chance");
     private static final Identifier CRIT_DAMAGE_ID = Identifier.of(CRIT_MOD_ID, "damage");
 
-    ////MODIFIERS
-    //TIER1 MODIFIERS
     private static final float witcherSign = 0.15F;
     public static final float witcherAdrenaline = 0.03F;
     private static final float witcherAttackDamage = 0.03F;
 
-    //FELINE MODIFIERS
     private static final float felineAttackSpeed = 0.04F;
     private static final float felineAdrenaline = 0.02F;
 
@@ -145,7 +142,6 @@ public class Armors {
     private static final float felineRollRechargeT5 = 0.05F;
     private static final float felineCritChanceT5 = 0.03F;
 
-    //GRIFFIN MODIFIERS
     private static final float griffinSign = 0.20F;
     public static final float griffinAdrenaline = 0.01F;
 
@@ -166,7 +162,6 @@ public class Armors {
     public static final float griffinHasteT5 = 0.03F;
 
 
-    //WOLVEN MODIFIERS
     private static final float wolvenAttackDamage = 0.03F;
     private static final float wolvenSign = 0.15F;
 
@@ -186,7 +181,6 @@ public class Armors {
     private static final float wolvenSignT5 = 0.3F;
     private static final float wolvenAdrenalineT5 = 0.075F;
 
-    //URSINE MODIFIERS
     private static final float ursineKnockBackResi = 0.05F;
     private static final float ursineAdrenaline = 0.04F;
 
@@ -212,12 +206,9 @@ public class Armors {
     private static final float ursineArmorToughnessT5 = 1.0F;
     public static final float ursineArmorCritDmgT5 = 0.06F;
 
-    ////MATERIALS
-    //TIER 1 MATERIAL
     public static RegistryEntry<ArmorMaterial> material_witcher = material(
             "witcher", 2, 4, 4, 2, 10,
             SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, WITCHER_INGREDIENTS);
-    //FELINE MATERIAL
     public static RegistryEntry<ArmorMaterial> material_feline = material(
             "feline",2, 3, 3, 1, 9,
             SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, FELINE_INGREDIENTS);
@@ -233,7 +224,6 @@ public class Armors {
     public static RegistryEntry<ArmorMaterial> material_grandmaster_feline = material(
             "grandmaster_feline",2, 4, 4, 2, 20,
             SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, FELINE_INGREDIENTS);
-    //GRIFFIN MATERIAL
     public static RegistryEntry<ArmorMaterial> material_griffin = material(
             "griffin", 2, 5, 4, 1,9,
             SoundEvents.ITEM_ARMOR_EQUIP_CHAIN, GRIFFIN_INGREDIENTS);
@@ -249,7 +239,6 @@ public class Armors {
     public static RegistryEntry<ArmorMaterial> material_grandmaster_griffin = material(
             "grandmaster_griffin", 2, 5, 4, 3, 20,
             SoundEvents.ITEM_ARMOR_EQUIP_CHAIN, GRIFFIN_INGREDIENTS);
-    //WOLVEN MATERIAL
     public static RegistryEntry<ArmorMaterial> material_wolven = material(
             "wolven",2, 5, 4, 1,9,
             SoundEvents.ITEM_ARMOR_EQUIP_CHAIN, WOLVEN_INGREDIENTS);
@@ -265,7 +254,6 @@ public class Armors {
     public static RegistryEntry<ArmorMaterial> material_grandmaster_wolven = material(
             "grandmaster_wolven", 2, 5, 4, 3, 20,
             SoundEvents.ITEM_ARMOR_EQUIP_CHAIN, GRIFFIN_INGREDIENTS);
-    //URSINE MATERIAL
     public static RegistryEntry<ArmorMaterial> material_ursine = material(
             "ursine", 2, 6, 5, 2, 9,
             SoundEvents.ITEM_ARMOR_EQUIP_IRON, URSINE_INGREDIENTS);
@@ -282,8 +270,6 @@ public class Armors {
             "grandmaster_ursine", 2, 8, 6, 3, 20,
             SoundEvents.ITEM_ARMOR_EQUIP_CHAIN, GRIFFIN_INGREDIENTS);
 
-    ////ARMOR SETS
-    //TIER 1 ARMOR
     public static final Armor.Set witcherArmorSet =
             create(
                     material_witcher, Identifier.of(MOD_ID, "witcher"), 20, WitcherArmor::new,
@@ -314,7 +300,6 @@ public class Armors {
                                     ))),1,null).armorSet()
                     .translate("Kaer Morhen Band","Kaer Morhen Suit","Kaer Morhen Pants","Kaer Morhen Boots");
 
-    //FELINE SCHOOL ARMOR
     public static final Armor.Set felineSchoolArmorSet =
             create(
                     material_feline, Identifier.of(MOD_ID, "feline"), 15, CatSchoolArmor::new,
@@ -542,7 +527,6 @@ public class Armors {
                                             AttributeModifier.multiply(COMBATROLL_RECHARGE,felineRollRechargeT5)
                                     ))),10,commonSettings(SetBonuses.grandmaster_feline.id())).armorSet()
                     .translate("§2Grandmaster§r Feline Band","§2Grandmaster§r Feline Suit","§2Grandmaster§r Feline Legs","§2Grandmaster§r Feline Boots");
-    //GRIFFIN SCHOOL ARMOR
     public static final Armor.Set griffinArmorSet =
             create(
                     material_griffin, Identifier.of(MOD_ID, "griffin"), 15, GriffinSchoolArmor::new,
@@ -687,7 +671,6 @@ public class Armors {
                                     ))),10,commonSettings(SetBonuses.grandmaster_griffin.id())).armorSet()
                     .translate("§2Grandmaster§r Griffin Band","§2Grandmaster§r Griffin Suit","§2Grandmaster§r Griffin Pants","§2Grandmaster§r Griffin Boots");
 
-    //WOLVEN SCHOOL ARMOR
     public static final Armor.Set wolvenArmorSet =
             create(
                     material_wolven, Identifier.of(MOD_ID, "wolven"), 15, WolfSchoolArmor::new,
@@ -830,7 +813,6 @@ public class Armors {
                                     ))),10,commonSettings(SetBonuses.grandmaster_wolven.id())).armorSet()
                     .translate(  "§2Grandmaster§r Wolven Band", "§2Grandmaster§r Wolven Suit", "§2Grandmaster§r Wolven Legs", "§2Grandmaster§r Wolven Boots");
 
-    //URSINE SCHOOL ARMOR
     public static final Armor.Set ursineArmorSet =
             create(
                     material_ursine, Identifier.of(MOD_ID, "ursine"), 15, BearSchoolArmor::new,
