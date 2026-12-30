@@ -59,7 +59,8 @@ public class QuenActiveEffect extends StatusEffect {
     public static void onRemove(LivingEntity entity) {
         float currentAbsorption = entity.getAbsorptionAmount();
         if(currentAbsorption == 0 ){
-            entity.addStatusEffect(new StatusEffectInstance(SpellEngineEffects.STUN.entry,5,0,false,false,false));
+            WitcherStatusEffects.afterRemoval(entity, () ->
+                    entity.addStatusEffect(new StatusEffectInstance(SpellEngineEffects.STUN.entry,5,0,false,false,false)));
         }
         if (!entity.getWorld().isClient()) {
             entity.getWorld().playSoundFromEntity(null, entity, QUEN_BREAK, SoundCategory.PLAYERS, 1F, 1F);

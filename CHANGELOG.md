@@ -5,8 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [3.2.4+1.21.1]
 
+### Changed
+
+- Item frames in the hideouts and graves now show a random Witcher sword, book or other fitting item. Needs More RPG Library 2.9.0
+
 ### Fixed
 
+- Drinking milk with an active Quen shield no longer crashes the game
 - Modifiers for the active Quen shield now change the shield itself (duration, strength)
 
 ## [3.2.3+1.21.1]

@@ -3,11 +3,14 @@ package net.witcher_rpg.effect;
 import net.spell_engine.Platform;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.server.ServerTask;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.spell_engine.api.spell.Spell;
@@ -634,6 +637,22 @@ public class WitcherStatusEffects {
         return spells.passives().contains(entry) || spells.modifiers().contains(entry);
     }
 
+    // Milk clears all effects in one loop, so changing effects inside a removal handler would crash it.
+    public static void afterRemoval(LivingEntity entity, Runnable change) {
+        if (entity.getWorld() instanceof ServerWorld world) {
+            world.getServer().send(new ServerTask(world.getServer().getTicks(), change));
+        }
+    }
+
+    private static void removeQuenExtras(LivingEntity entity, RegistryEntry<StatusEffect> quen) {
+        afterRemoval(entity, () -> {
+            if (!entity.hasStatusEffect(quen)) {
+                entity.removeStatusEffect(QUEN_EXPLOSIVE.entry);
+                entity.removeStatusEffect(QUEN_DISCHARGE.entry);
+            }
+        });
+    }
+
     private static void triggerQuenExplosiveShieldBurst(PlayerEntity wearer) {
         var world = wearer.getWorld();
         if (world.isClient()) {
@@ -674,24 +693,14 @@ public class WitcherStatusEffects {
 
         OnRemoval.configure(QUEN_SHIELD.effect, (context) -> {
             QuenShieldEffect.onRemove(context.entity());
-            if (context.entity().hasStatusEffect(QUEN_EXPLOSIVE.entry)) {
-                context.entity().removeStatusEffect(QUEN_EXPLOSIVE.entry);
-            }
-            if (context.entity().hasStatusEffect(QUEN_DISCHARGE.entry)) {
-                context.entity().removeStatusEffect(QUEN_DISCHARGE.entry);
-            }
+            removeQuenExtras(context.entity(), QUEN_SHIELD.entry);
             if (context.entity() instanceof PlayerEntity wearer && hasSpell(wearer, "spell_modifiers/quen_exploding_shield")) {
                 triggerQuenExplosiveShieldBurst(wearer);
             }
         });
         OnRemoval.configure(QUEN_ACTIVE.effect, (context) -> {
             QuenActiveEffect.onRemove(context.entity());
-            if (context.entity().hasStatusEffect(QUEN_EXPLOSIVE.entry)) {
-                context.entity().removeStatusEffect(QUEN_EXPLOSIVE.entry);
-            }
-            if (context.entity().hasStatusEffect(QUEN_DISCHARGE.entry)) {
-                context.entity().removeStatusEffect(QUEN_DISCHARGE.entry);
-            }
+            removeQuenExtras(context.entity(), QUEN_ACTIVE.entry);
             if (context.entity() instanceof PlayerEntity wearer && hasSpell(wearer, "spell_modifiers/quen_exploding_shield")) {
                 triggerQuenExplosiveShieldBurst(wearer);
             }
