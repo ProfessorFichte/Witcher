@@ -78,7 +78,7 @@ repositories {
     }
 
     mavenLocal {
-        content { excludeModule('maven.modrinth', 'more-rpg-library') }
+        content { includeModule('maven.modrinth', 'more-rpg-library') }
     }
 }
 

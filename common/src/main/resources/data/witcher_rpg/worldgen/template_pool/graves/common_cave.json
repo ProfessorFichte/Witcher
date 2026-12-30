@@ -26,7 +26,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "witcher_rpg:witcher_graves/cave_common_2",
         "projection": "rigid",
-        "processors": "minecraft:empty"
+        "processors": "witcher_rpg:graves"
       }
     }
   ]

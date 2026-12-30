@@ -28,7 +28,7 @@ repositories {
     maven { url 'https://maven.fabricmc.net' }
 
     mavenLocal {
-        content { excludeModule('maven.modrinth', 'more-rpg-library') }
+        content { includeModule('maven.modrinth', 'more-rpg-library') }
     }
 }
 

@@ -1,0 +1,23 @@
+{
+  "processors": [
+    {
+      "processor_type": "mrpg_lib:item_frame_items",
+      "items": [
+        "witcher_rpg:iron_witcher_sword",
+        "witcher_rpg:steel_witcher_sword",
+        "witcher_rpg:silver_witcher_sword"
+      ],
+      "surface": "wall"
+    },
+    {
+      "processor_type": "mrpg_lib:item_frame_items",
+      "items": [
+        "minecraft:writable_book",
+        "minecraft:bone",
+        "minecraft:paper",
+        "minecraft:glass_bottle"
+      ],
+      "surface": "floor"
+    }
+  ]
+}
